@@ -8,8 +8,18 @@
   </head>
   <body>
     <header>
+      <div class="profile-menu-wrapper">
+        <button id="profile-menu-toggle" class="icon-button" type="button" aria-label="Teacher menu">
+          👤
+        </button>
+        <div id="profile-menu" class="profile-menu hidden" aria-hidden="true">
+          <button id="login-btn" class="menu-action" type="button">Login</button>
+          <button id="logout-btn" class="menu-action hidden" type="button">Logout</button>
+        </div>
+      </div>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
+      <p id="auth-status" class="auth-status">Viewing as student</p>
     </header>
 
     <main>
@@ -23,6 +33,9 @@
 
       <section id="signup-container">
         <h3>Sign Up for an Activity</h3>
+        <p id="teacher-required-message" class="info-message">
+          Teacher login is required to register or unregister students.
+        </p>
         <form id="signup-form">
           <div class="form-group">
             <label for="email">Student Email:</label>
@@ -44,6 +57,26 @@
     <footer>
       <p>&copy; 2026 Mergington High School</p>
     </footer>
+
+    <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal-content">
+        <h3 id="login-title">Teacher Login</h3>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="teacher-username">Username:</label>
+            <input type="text" id="teacher-username" required placeholder="teacher.username" />
+          </div>
+          <div class="form-group">
+            <label for="teacher-password">Password:</label>
+            <input type="password" id="teacher-password" required placeholder="Password" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit">Sign In</button>
+            <button id="cancel-login-btn" type="button" class="secondary-button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <script src="app.js"></script>
   </body>
